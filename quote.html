@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a quote | MAJ Global Ventures &amp; Services</title>
+<meta name="description" content="Request a free quote for Fisher® OEM parts, oilfield equipment, industrial supplies or volume power tool orders. Reply within 2 business days.">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/store.css">
+</head>
+<body data-page="quote">
+<div id="site-header" class="hd-slot"></div>
+
+<main>
+  <div class="phead dark">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><b>Request a quote</b></nav>
+      <h1>Request a quote</h1>
+      <p>Send your quote list, part numbers or a description of what you need. We reply with a transparent, written quote within 2 business days. It’s free, and there’s no minimum order.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="qt">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px"><h2 class="h3" style="text-transform:uppercase;font-stretch:75%">Your quote list</h2><span class="muted" id="qCount" style="font-size:14px"></span></div>
+        <div id="qLines"></div>
+        <div class="manual">
+          <h4>Add part numbers or items not in the catalog</h4>
+          <div id="mRows"></div>
+          <button type="button" class="tlink" id="addRow" style="margin-top:6px">+ Add another line</button>
+        </div>
+
+        <div style="margin-top:40px">
+          <h2 class="h3" style="text-transform:uppercase;font-stretch:75%;margin-bottom:8px">Quote FAQ</h2>
+          <div class="faq">
+            <details open><summary>How long does it take to receive a quote? <i>+</i></summary><p>Expect a written quote within 2 business days of your request. Urgent shutdown or turnaround needs? Call us on +1 470 708 8758.</p></details>
+            <details><summary>Is there a fee to get a quote? <i>+</i></summary><p>No. Requesting a quote from MAJ Global Ventures &amp; Services is always free, with transparent pricing from the start.</p></details>
+            <details><summary>What information do you need for an accurate quote? <i>+</i></summary><p>Part numbers if you have them; otherwise the valve or equipment model, size, serial number, materials and quantity. Add your delivery location and timeline, and email any drawings or specification sheets to info@majglobalventuresservices.com.</p></details>
+            <details><summary>Do you ship internationally? <i>+</i></summary><p>Yes. We ship worldwide and prepare compliant export documentation. Freight is quoted with your parts or equipment.</p></details>
+          </div>
+        </div>
+      </div>
+
+      <aside class="qt-form">
+        <form id="qForm" novalidate>
+          <h3>Your details</h3>
+          <p>We’ll send the quote to this contact.</p>
+          <div class="fgrid">
+            <div class="f"><label for="q-name">Full name</label><input id="q-name" name="name" required autocomplete="name"><span class="msg">Required</span></div>
+            <div class="f"><label for="q-co">Company</label><input id="q-co" name="company" autocomplete="organization"></div>
+            <div class="f"><label for="q-mail">Email</label><input id="q-mail" name="email" type="email" required autocomplete="email"><span class="msg">Enter a valid email</span></div>
+            <div class="f"><label for="q-tel">Phone</label><input id="q-tel" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="f"><label for="q-country">Country</label><input id="q-country" name="country" autocomplete="country-name" placeholder="e.g. Nigeria"></div>
+            <div class="f"><label for="q-need">Needed by <span class="opt">(optional)</span></label><input id="q-need" name="needed" type="date"></div>
+            <div class="f full"><label for="q-dest">Delivery location <span class="opt">(optional)</span></label><input id="q-dest" name="dest" placeholder="City / port / site"></div>
+            <div class="f full"><label for="qMsg">Message <span class="opt">(optional)</span></label><textarea id="qMsg" name="message" placeholder="Specifications, materials, certifications, anything else we should know…"></textarea></div>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit" style="margin-top:18px">Send quote request</button>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center">Reply within 2 business days · Free · No minimum order</p>
+        </form>
+        <div class="sent" id="qSent"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><h4>Quote request sent</h4><p></p><a class="btn btn-dark" href="shop.html" style="margin-top:18px">Continue browsing</a></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+</body>
+</html>
