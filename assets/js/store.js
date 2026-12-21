@@ -1,6 +1,7 @@
 /* =========================================================================
    MAJ Global Ventures & Services — storefront engine
    Shared header/footer, cart, quote list, search, and per-page logic.
+   Developed by Krishna Gurjar — https://krishnagurjar.dev
    ========================================================================= */
 (() => {
 const C = window.MAJ_CONFIG, P = window.MAJ_PRODUCTS, CATS = window.MAJ_CATEGORIES, T = window.MAJ_TESTIMONIALS;

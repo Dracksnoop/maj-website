@@ -1,6 +1,7 @@
 /* =========================================================================
    MAJ Global Ventures & Services — store data
    Edit this file to change products, prices, shipping and store settings.
+   Developed by Krishna Gurjar — https://krishnagurjar.dev
    ========================================================================= */
 
 window.MAJ_CONFIG = {
