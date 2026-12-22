@@ -31,7 +31,9 @@ window.MAJ_CATEGORIES = [
   { id: 'oilfield', name: 'Oilfield Equipment', short: 'Oilfield equipment', blurb: 'Wellheads, drilling systems, mud handling and well-control equipment for onshore and offshore operations. Quoted to your configuration.', img: 'assets/img/p/bop-stack.jpg',
     subs: [ { id: 'wellheads', name: 'Wellheads & trees' }, { id: 'drilling', name: 'Drilling systems' }, { id: 'mud', name: 'Mud & solids control' }, { id: 'well-control', name: 'Well control' } ] },
   { id: 'fisher', name: 'Fisher® OEM Parts', short: 'Fisher® OEM parts', blurb: 'Genuine Fisher® control-valve trim, packing, actuator parts and instrumentation — sourced by part number or valve model.', art: 'seat-ring',
-    subs: [ { id: 'trim', name: 'Valve trim' }, { id: 'sealing', name: 'Packing & seals' }, { id: 'actuator', name: 'Actuator parts' }, { id: 'instrumentation', name: 'Instrumentation' } ] }
+    subs: [ { id: 'trim', name: 'Valve trim' }, { id: 'sealing', name: 'Packing & seals' }, { id: 'actuator', name: 'Actuator parts' }, { id: 'instrumentation', name: 'Instrumentation' } ] },
+  { id: 'gems', name: 'Gemstones', short: 'Gemstones', blurb: 'Hexagon Diamonds fireproof domes, natural rough aquamarine and natural rough pink ruby. Every stone is priced individually. Gold coming soon.', img: 'assets/img/p/hexagon-diamonds.jpg',
+    subs: [ { id: 'hexagon', name: 'Hexagon Diamonds' }, { id: 'aquamarine', name: 'Aquamarine' }, { id: 'ruby', name: 'Ruby' }, { id: 'gold', name: 'Gold (coming soon)' } ] }
 ];
 
 window.MAJ_PRODUCTS = [
@@ -210,6 +212,34 @@ window.MAJ_PRODUCTS = [
     summary: 'HART® digital valve controller for accurate positioning and valve diagnostics. Supplied with the mounting kit for your actuator.',
     features: ['Genuine Fisher® FIELDVUE™ instrument', 'Linkage-less, non-contact position feedback', 'Diagnostics for predictive maintenance', 'Mounting kits for Fisher® and other actuators', 'Configured to your protocol and hazardous-area rating'],
     specs: [['Part type', 'Digital valve controller'], ['Sourcing', 'Genuine Fisher® OEM'], ['Quote needs', 'Actuator, protocol, area classification'], ['Minimum order', 'None']]
+  },
+
+  /* ---------------- GEMSTONES (ask for price) ----------------
+     Products without a photo yet use a drawn placeholder (art). When photos arrive,
+     save them in assets/img/p/ and add  img: 'assets/img/p/<file>.jpg'  to the product. */
+  {
+    id: 'hexagon-diamonds-fireproof-domes', sku: 'MAJ-GM-401', brand: 'Hexagon Diamonds', cat: 'gems', sub: 'hexagon', quoteOnly: true, gem: true, tag: 'Fireproof',
+    name: 'Lonsdaleite-Inspired Fireproof Domes', img: 'assets/img/p/hexagon-diamonds.jpg', photos: ['assets/img/p/hexagon-diamonds-wide.jpg'],
+    lead: 'Ask for price · reply within 2 business days',
+    summary: 'Hexagon Diamonds: polished white fireproof domes designed for firefighter protection. Inspired by lonsdaleite, the rare hexagonal diamond structure known for hardness and heat stability, with a clean, smooth, elegant finish and a strong dome shape.',
+    features: ['Polished white fireproof domes', 'Designed for firefighter protection', 'Inspired by lonsdaleite, the rare hexagonal diamond structure known for hardness and heat stability', 'Clean, smooth, elegant finish', 'Strong dome shape'],
+    specs: [['Product line', 'Hexagon Diamonds'], ['Form', 'Dome'], ['Finish', 'Polished white, smooth'], ['Inspiration', 'Lonsdaleite (hexagonal diamond)'], ['Application', 'Firefighter protection'], ['Price', 'Ask for price']]
+  },
+  {
+    id: 'natural-rough-aquamarine-6-5ct', sku: 'MAJ-GM-402', brand: 'Natural gemstone', cat: 'gems', sub: 'aquamarine', quoteOnly: true, gem: true, tag: 'Natural', art: 'aquamarine',
+    name: 'Natural Rough Aquamarine, 6.5 ct',
+    lead: 'Ask for price · photos coming soon',
+    summary: 'A single natural rough aquamarine with a soft pale blue-green colour and bright, glassy shine. Uncut and natural in shape, with beautiful internal clarity and light reflecting through the stone. Presented on black velvet. Perfect for collectors, jewellery making or custom cutting.',
+    features: ['Single natural rough aquamarine, 6.5 carats', 'Soft pale blue-green colour with bright, glassy shine', 'Beautiful internal clarity, light reflects through the stone', 'Uncut, natural shape', 'For collectors, jewellery making or custom cutting'],
+    specs: [['Stone', 'Aquamarine (natural, rough)'], ['Colour', 'Pale blue-green'], ['Shape', 'Natural rough'], ['Weight', '6.5 carats'], ['Quantity', '1 stone'], ['Price', 'Ask for price']]
+  },
+  {
+    id: 'natural-rough-pink-ruby-parcel', sku: 'MAJ-GM-403', brand: 'Natural gemstone', cat: 'gems', sub: 'ruby', quoteOnly: true, gem: true, tag: 'Natural', art: 'ruby',
+    name: 'Natural Rough Pink Ruby Parcel, approx. 38 pcs',
+    lead: 'Ask for price · photos coming soon',
+    summary: 'A parcel of raw, uncut natural pink rubies in raspberry-pink to rose-pink tones, with natural rough surfaces and organic shapes. Ideal for collectors, lapidary work, cabochon cutting, custom jewellery and display.',
+    features: ['Approximately 38 natural rough ruby crystals', 'Raspberry pink to rose pink colour', 'Raw, uncut, with natural rough surfaces and organic shapes', 'For lapidary work, cabochon cutting and custom jewellery', 'Suited to collectors and display'],
+    specs: [['Stone', 'Ruby (natural, rough)'], ['Colour', 'Raspberry pink to rose pink'], ['Form', 'Raw, uncut crystals'], ['Quantity', 'Approx. 38 pieces'], ['Price', 'Ask for price']]
   }
 ];
 

@@ -64,7 +64,20 @@ const ART = {
   'diaphragm': `<path class="t" d="M28 104v8a72 24 0 0 0 144 0v-8"/><ellipse class="f" cx="100" cy="104" rx="72" ry="24"/><path class="t" d="M52 104c0-26 21-40 48-40s48 14 48 40c0 9-21 14-48 14s-48-5-48-14Z"/><ellipse class="s" cx="100" cy="96" rx="30" ry="9" opacity=".55"/>${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<circle class="f" cx="${(100 + Math.cos(a) * 62).toFixed(1)}" cy="${(104 + Math.sin(a) * 20).toFixed(1)}" r="2.6"/>`; }).join('')}<path class="d" d="M28 150h144M28 144v12M172 144v12"/><text x="100" y="168" text-anchor="middle">EFFECTIVE AREA</text>`,
   'positioner': `<rect class="f" x="46" y="44" width="108" height="104" rx="8"/><path class="s" d="M46 66h108"/><rect class="t" x="62" y="80" width="50" height="30" rx="3"/><path class="s" d="M68 90h20M68 98h32" opacity=".6"/><circle class="f" cx="134" cy="92" r="11"/><path class="s" d="M134 92l5-5"/><circle class="f" cx="76" cy="130" r="8"/><circle class="f" cx="100" cy="130" r="8"/><rect class="t" x="154" y="84" width="14" height="18" rx="2"/><rect class="t" x="88" y="148" width="24" height="16" rx="2"/><text x="100" y="186" text-anchor="middle">HART® · 4–20 mA</text>`
 };
-const art = (k, cls = '') => `<svg class="art ${cls}" viewBox="0 0 200 200" role="img" aria-label="Technical drawing">${ART[k] || ART['seat-ring']}</svg>`;
+/* gemstone placeholders, shown until real photos are added */
+const rough = (cx, cy, r, seed, light, dark) => {
+  let v = seed; const rnd = () => (v = (v * 9301 + 49297) % 233280) / 233280;
+  const n = 6 + Math.floor(rnd() * 3);
+  const pts = Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2 + rnd() * .5, rr = r * (.72 + rnd() * .4); return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * .82]; });
+  const k = Math.floor(rnd() * n), c = [cx - r * .18, cy - r * .22];
+  const f = pts => pts.map(p => p.map(q => q.toFixed(1)).join(',')).join(' ');
+  return `<polygon points="${f(pts)}" fill="${dark}" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><polygon points="${f([c, pts[k], pts[(k + 1) % n], pts[(k + 2) % n]])}" fill="${light}" opacity=".8"/><circle cx="${(c[0] - r * .1).toFixed(1)}" cy="${(c[1] - r * .1).toFixed(1)}" r="${(r * .12).toFixed(1)}" fill="#fff" opacity=".55"/>`;
+};
+ART.aquamarine = `<g stroke="rgba(255,255,255,.55)" stroke-width="1" stroke-linejoin="round"><path d="M68 150 60 80l32-20 12 76Z" fill="#7CC3C4" opacity=".92"/><path d="m104 136-12-76 37-8 11 76Z" fill="#B9E6E3" opacity=".9"/><path d="m140 128-11-76 18 10 7 62Z" fill="#5FA9AD" opacity=".92"/><path d="m60 80 16-28 34-12 37 22-18-10-37 8Z" fill="#D8F3F0" opacity=".95"/><path d="m68 150 36-14 36-8 14-4-16 26-42 10Z" fill="#3F8C92" opacity=".9"/></g><path d="M84 72 96 132M112 66l9 58" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/><ellipse cx="104" cy="168" rx="52" ry="6" fill="#000" opacity=".45"/><text x="100" y="190" text-anchor="middle">PHOTO COMING SOON</text>`;
+ART.ruby = [[62, 120, 17, 3], [92, 112, 21, 7], [126, 118, 19, 11], [150, 130, 14, 17], [76, 142, 16, 23], [108, 140, 18, 29], [138, 148, 15, 31], [52, 146, 12, 37], [96, 88, 15, 41], [124, 92, 13, 43], [160, 108, 11, 47], [70, 96, 12, 53]]
+  .map(([x, y, r, sd], i) => rough(x, y, r, sd, i % 2 ? '#F28BB0' : '#E8578C', ['#B3265E', '#C2306B', '#9E1F50'][i % 3])).join('') + `<ellipse cx="104" cy="168" rx="66" ry="6" fill="#000" opacity=".45"/><text x="100" y="190" text-anchor="middle">PHOTO COMING SOON</text>`;
+const ARTCLS = { aquamarine: 'art-gem', ruby: 'art-gem' };
+const art = (k, cls = '') => `<svg class="art ${ARTCLS[k] || ''} ${cls}" viewBox="0 0 200 200" role="img" aria-label="${ARTCLS[k] ? 'Illustration, photo coming soon' : 'Technical drawing'}">${ART[k] || ART['seat-ring']}</svg>`;
 const thumb = p => p.img ? `<img src="${p.img}" alt="${esc(p.name)}" loading="lazy">` : art(p.art);
 
 /* ---------------- storage ---------------- */
@@ -101,6 +114,7 @@ const navLinks = [
   ['shop.html?cat=power-tools', 'Power Tools', 'power-tools'],
   ['shop.html?cat=oilfield', 'Oilfield Equipment', 'oilfield'],
   ['shop.html?cat=fisher', 'Fisher® OEM Parts', 'fisher'],
+  ['shop.html?cat=gems', 'Gemstones', 'gems'],
   ['services.html', 'Services', 'services'],
   ['about.html', 'About', 'about'],
   ['contact.html', 'Contact', 'contact']
@@ -155,7 +169,7 @@ function footer() {
     <div class="ft-top">
       <div class="ft-brand"><img src="assets/img/logo-mark.png" alt="MAJ Global Ventures & Services"><p>Industrial supply, genuine Fisher® OEM parts, oilfield equipment and pro-grade power tools — sourced and shipped from Alpharetta, Georgia to job sites worldwide.</p>
         <div class="ct"><a href="tel:${C.phoneHref}">${I.phone}${C.phone}</a><a href="mailto:${C.email}">${I.mail}${C.email}</a></div></div>
-      <div><h6>Shop</h6><ul><li><a href="shop.html?cat=power-tools">Power tools</a></li><li><a href="shop.html?cat=oilfield">Oilfield equipment</a></li><li><a href="shop.html?cat=fisher">Fisher® OEM parts</a></li><li><a href="shop.html">All products</a></li><li><a href="quote.html">Request a quote</a></li></ul></div>
+      <div><h6>Shop</h6><ul><li><a href="shop.html?cat=power-tools">Power tools</a></li><li><a href="shop.html?cat=oilfield">Oilfield equipment</a></li><li><a href="shop.html?cat=fisher">Fisher® OEM parts</a></li><li><a href="shop.html?cat=gems">Gemstones</a></li><li><a href="shop.html">All products</a></li><li><a href="quote.html">Request a quote</a></li></ul></div>
       <div><h6>Services</h6><ul><li><a href="services.html#oem">OEM parts sourcing</a></li><li><a href="services.html#supply">Industrial supply</a></li><li><a href="services.html#trade">Market entry &amp; distribution</a></li><li><a href="services.html#trade">Sourcing &amp; supply chain</a></li><li><a href="services.html#process">How we work</a></li></ul></div>
       <div><h6>Company</h6><ul><li><a href="about.html">About MAJ</a></li><li><a href="about.html#ceo">CEO statement</a></li><li><a href="about.html#projects">Projects</a></li><li><a href="about.html#reviews">Testimonials</a></li><li><a href="contact.html">Contact</a></li></ul></div>
       <div><h6>Help</h6><ul><li><a href="orders.html">Track an order</a></li><li><a href="policies.html#shipping">Shipping</a></li><li><a href="policies.html#returns">Returns</a></li><li><a href="policies.html#payment">Payment options</a></li><li><a href="contact.html#faq">FAQ</a></li></ul></div>
@@ -239,9 +253,9 @@ function addQuote(line, btn) {
 
 /* ---------------- product card ---------------- */
 function card(p) {
-  const badges = p.quoteOnly ? (p.oem ? '<span class="bdg oem">Genuine OEM</span>' : `<span class="bdg cert">${esc(p.brand)}</span>`) : `<span class="bdg sale">−${Math.round(C.toolDiscount * 100)}%</span>`;
+  const badges = p.gem ? `<span class="bdg gem">${esc(p.tag)}</span>` : p.quoteOnly ? (p.oem ? '<span class="bdg oem">Genuine OEM</span>' : `<span class="bdg cert">${esc(p.brand)}</span>`) : `<span class="bdg sale">−${Math.round(C.toolDiscount * 100)}%</span>`;
   const price = p.quoteOnly
-    ? `<div class="price q"><small>${p.range ? 'Est. from' : 'Price'}</small><b>${p.range ? big(p.range[0]) : 'On request'}</b></div>`
+    ? `<div class="price q"><small>${p.range ? 'Est. from' : 'Price'}</small><b>${p.range ? big(p.range[0]) : p.gem ? 'Ask for price' : 'On request'}</b></div>`
     : `<div class="price"><b>${money(unit(p))}</b><s>${money(p.price)}</s></div>`;
   const btn = p.quoteOnly
     ? `<button class="addbtn q" data-quote="${p.id}" aria-label="Add ${esc(p.name)} to quote list" title="Add to quote list">${I.quotePlus}</button>`
@@ -252,7 +266,7 @@ function card(p) {
       <div class="pc-brand">${esc(p.brand)}</div>
       <a class="pc-name" href="${url(p)}">${esc(p.name)}</a>
       <div class="sku">${p.sku}</div>
-      <div class="pc-lead${p.quoteOnly ? ' q' : ''}"><i></i>${p.quoteOnly ? (p.range ? `Up to ${big(p.range[1])} · quoted` : 'Quoted by part number') : esc(p.lead)}</div>
+      <div class="pc-lead${p.quoteOnly ? ' q' : ''}"><i></i>${p.quoteOnly && !p.gem ? (p.range ? `Up to ${big(p.range[1])} · quoted` : 'Quoted by part number') : esc(p.lead)}</div>
       <p class="pc-desc">${esc(p.summary)}</p></div>
       <div class="pc-foot">${price}${btn}</div>
     </div></article>`;
@@ -344,7 +358,8 @@ const pages = {};
 
 pages.home = () => {
   const grid = $('#featGrid');
-  const sets = { 'power-tools': P.filter(p => p.cat === 'power-tools').slice(0, 10), oilfield: P.filter(p => p.cat === 'oilfield'), fisher: P.filter(p => p.cat === 'fisher') };
+  const sets = { 'power-tools': P.filter(p => p.cat === 'power-tools').slice(0, 10), oilfield: P.filter(p => p.cat === 'oilfield'), fisher: P.filter(p => p.cat === 'fisher'), gems: P.filter(p => p.cat === 'gems') };
+  const gl = $('#gemList'); if (gl) gl.innerHTML = sets.gems.map(p => `<a class="gb-row" href="${url(p)}"><span class="th">${thumb(p)}</span><span><b>${esc(p.name)}</b><small>${esc(subName(p.cat, p.sub))}</small></span><span class="ap">Ask for price →</span></a>`).join('');
   const show = k => { grid.innerHTML = sets[k].slice(0, 10).map(card).join(''); $('#featAll').href = `shop.html?cat=${k}`; };
   $$('#featTabs .tab').forEach(t => t.onclick = () => { $$('#featTabs .tab').forEach(x => x.classList.toggle('on', x === t)); show(t.dataset.k); });
   show('power-tools'); bindCards(grid);
@@ -366,7 +381,7 @@ const tcard = t => `<figure class="tcard">${I.quoteMark.replace('<svg', '<svg cl
 /* ---------- shop ---------- */
 pages.shop = () => {
   const st = { cat: params.get('cat') || '', sub: params.get('sub') || '', brand: params.get('brand') ? params.get('brand').split(',') : [], type: params.get('type') || '', q: params.get('q') || '', min: params.get('min') || '', max: params.get('max') || '', sort: params.get('sort') || 'featured', view: S.get('view', 'grid') };
-  const brands = [...new Set(P.map(p => p.brand))].filter(b => !b.startsWith('API') && b !== 'Solids control');
+  const brands = [...new Set(P.filter(p => !p.quoteOnly || p.oem).map(p => p.brand))];
   const fl = $('#filters');
   const countIn = fn => P.filter(fn).length;
   fl.innerHTML = `
@@ -400,7 +415,8 @@ pages.shop = () => {
     const sorters = { 'price-asc': (a, b) => (priceOf(a) ?? 9e9) - (priceOf(b) ?? 9e9), 'price-desc': (a, b) => (priceOf(b) ?? -1) - (priceOf(a) ?? -1), name: (a, b) => a.name.localeCompare(b.name) };
     if (sorters[st.sort]) list.sort(sorters[st.sort]);
     grid.className = 'grid' + (st.view === 'list' ? ' list' : ' g3');
-    grid.innerHTML = list.length ? list.map(card).join('') : `<div class="empty" style="grid-column:1/-1">${I.search}<h4>No products found</h4><p>Try removing a filter — or send us the part number and we’ll source it.</p><a class="btn btn-dark" href="quote.html">Request by part number</a></div>`;
+    grid.innerHTML = st.sub === 'gold' && !list.length ? `<div class="empty" style="grid-column:1/-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" style="color:#C9A54A"><path d="M4 18h16l-2-6H6l-2 6ZM8 12l1.5-5h5L16 12"/></svg><h4>Gold is coming soon</h4><p>We’re adding gold to our range. Register your interest and we’ll contact you as soon as it’s available.</p><a class="btn btn-dark" href="contact.html?topic=gold">Register interest</a></div>`
+      : list.length ? list.map(card).join('') : `<div class="empty" style="grid-column:1/-1">${I.search}<h4>No products found</h4><p>Try removing a filter — or send us the part number and we’ll source it.</p><a class="btn btn-dark" href="quote.html">Request by part number</a></div>`;
     $('#cnt').innerHTML = `<b>${list.length}</b> ${list.length === 1 ? 'product' : 'products'}${st.q ? ` for “${esc(st.q)}”` : ''}`;
     const c = catOf(st.cat);
     $('#ptitle').textContent = st.q ? `Search: ${st.q}` : st.sub ? subName(st.cat, st.sub) : c ? c.name : 'All products';
@@ -410,6 +426,7 @@ pages.shop = () => {
     const banner = $('#catBanner');
     banner.innerHTML = st.cat === 'fisher' ? `<div class="cat-banner"><div><h3>Have a Fisher® part number?</h3><p>Send the part number, or your valve model, size and serial, and we’ll quote genuine OEM parts within 2 business days. No minimum order.</p></div><a class="btn btn-primary" href="quote.html">Request by part number</a></div>`
       : st.cat === 'oilfield' ? `<div class="cat-banner"><div><h3>Configured to your well</h3><p>Prices shown are estimates. Add equipment to your quote list and we’ll confirm configuration, lead time and freight (FOB Houston or delivered).</p></div><a class="btn btn-primary" href="quote.html">View quote list</a></div>`
+      : st.cat === 'gems' ? `<div class="cat-banner gem"><div><h3>Every stone is priced individually</h3><p>Add stones to your quote list, or ask about a specific weight, colour or quantity. We reply within 2 business days. <b style="color:#E9CF85">Gold is coming soon.</b></p></div><a class="btn btn-white" href="contact.html?topic=gold">Register interest in gold</a></div>`
       : st.cat === 'power-tools' ? `<div class="cat-banner"><div><h3>5% off — already applied</h3><p>Every power tool is priced with your 5% discount. Free standard shipping on US orders over $${std()?.freeOver}.</p></div><a class="btn btn-white" href="#grid">Shop the range</a></div>` : '';
     const chips = [];
     if (st.q) chips.push(['q', `“${st.q}”`]);
@@ -457,16 +474,16 @@ pages.product = () => {
   document.title = `${fullName(p)} | MAJ Global Ventures & Services`;
   $('meta[name=description]')?.setAttribute('content', p.summary);
   const rv = S.get('recent').filter(x => x !== p.id); rv.unshift(p.id); S.set('recent', rv.slice(0, 8));
-  const media = [p.img ? { t: 'img', src: p.img, cap: p.name } : { t: 'art', k: p.art }].concat((p.gallery || []).map(src => ({ t: 'img', src, cap: `${p.name} — specification sheet`, sheet: true })));
+  const media = [p.img ? { t: 'img', src: p.img, cap: p.name } : { t: 'art', k: p.art }].concat((p.photos || []).map(src => ({ t: 'img', src, cap: p.name })), (p.gallery || []).map(src => ({ t: 'img', src, cap: `${p.name} — specification sheet`, sheet: true })));
   const priceBlock = p.quoteOnly
-    ? `<div class="pd-price q"><small>${p.range ? 'Estimated price range' : 'Pricing'}</small><b>${p.range ? `${big(p.range[0])} – ${big(p.range[1])}` : 'Quoted to your part number'}</b><span style="font-size:13.5px;color:var(--muted)">${p.range ? 'Final price depends on configuration, materials and delivery. USD, FOB Houston unless quoted delivered.' : 'Free quote within 2 business days. No minimum order.'}</span></div>`
+    ? `<div class="pd-price q"><small>${p.range ? 'Estimated price range' : 'Pricing'}</small><b>${p.range ? `${big(p.range[0])} – ${big(p.range[1])}` : p.gem ? 'Ask for price' : 'Quoted to your part number'}</b><span style="font-size:13.5px;color:var(--muted)">${p.range ? 'Final price depends on configuration, materials and delivery. USD, FOB Houston unless quoted delivered.' : p.gem ? 'Each stone is priced individually. We reply within 2 business days.' : 'Free quote within 2 business days. No minimum order.'}</span></div>`
     : `<div class="pd-price"><b>${money(unit(p))}</b><s>${money(p.price)}</s><span class="save">Save ${money(r2(p.price - unit(p)))} · 5% off</span></div>`;
   const buy = p.quoteOnly ? `
     ${p.variants ? `<div><div style="font-size:13px;font-weight:700;margin-bottom:8px">Configuration</div><div class="variants">${p.variants.map((v, i) => `<label><input type="radio" name="variant" value="${esc(v.name)}"${i ? '' : ' checked'}><span><b>${esc(v.name)}</b><small>${esc(v.note)}</small></span><span class="vp">Est. ${big(v.est)}</span></label>`).join('')}</div></div>` : ''}
-    ${p.oem ? `<div class="fgrid"><div class="f"><label for="pn">Part number <span class="opt">(if known)</span></label><input id="pn" placeholder="e.g. 1R5795X0012"></div><div class="f"><label for="vm">Valve / actuator model &amp; size</label><input id="vm" placeholder="e.g. easy-e ET, 2&quot;"></div></div>` : `<div class="f"><label for="vm">Notes for our engineers <span class="opt">(optional)</span></label><input id="vm" placeholder="Pressure rating, size, delivery location…"></div>`}
+    ${p.gem ? `<div class="f"><label for="vm">Notes <span class="opt">(optional)</span></label><input id="vm" placeholder="Quantity, intended use, delivery location…"></div>` : p.oem ? `<div class="fgrid"><div class="f"><label for="pn">Part number <span class="opt">(if known)</span></label><input id="pn" placeholder="e.g. 1R5795X0012"></div><div class="f"><label for="vm">Valve / actuator model &amp; size</label><input id="vm" placeholder="e.g. easy-e ET, 2&quot;"></div></div>` : `<div class="f"><label for="vm">Notes for our engineers <span class="opt">(optional)</span></label><input id="vm" placeholder="Pressure rating, size, delivery location…"></div>`}
     <div class="bb-row">${qtyHTML(1, '', true)}<button class="btn btn-royal btn-lg" id="addQ">${I.quotePlus} Add to quote list</button></div>
-    <a class="btn btn-outline btn-block" href="quote.html" id="goQ">Request quote now</a>
-    <div class="bb-list"><div>${I.clock}<span><b>Quote within 2 business days</b> — free, no obligation</span></div><div>${I.shield}<span><b>${p.oem ? 'Genuine Fisher® OEM' : 'Certified equipment'}</b> — ${p.oem ? 'full traceability, no will-fit substitutes' : 'API standards, inspection documentation available'}</span></div><div>${I.globe}<span><b>Worldwide delivery</b> — export documentation and freight arranged</span></div></div>`
+    <a class="btn btn-outline btn-block" href="quote.html" id="goQ">${p.gem ? 'Ask for price now' : 'Request quote now'}</a>
+    <div class="bb-list"><div>${I.clock}<span><b>${p.gem ? 'Price within 2 business days' : 'Quote within 2 business days'}</b> — free, no obligation</span></div>${p.gem ? `<div>${I.doc}<span><b>Details in writing</b> — weight, colour and quantity confirmed with your price</span></div>` : `<div>${I.shield}<span><b>${p.oem ? 'Genuine Fisher® OEM' : 'Certified equipment'}</b> — ${p.oem ? 'full traceability, no will-fit substitutes' : 'API standards, inspection documentation available'}</span></div>`}<div>${I.globe}<span><b>Worldwide delivery</b> — export documentation and freight arranged</span></div></div>`
     : `
     <div class="avail">${I.checkC} Available to order · ${esc(p.lead)}</div>
     <div class="bb-row">${qtyHTML(1, '', true)}<button class="btn btn-primary btn-lg" id="addC">${I.cartPlus} Add to cart</button></div>
@@ -493,7 +510,7 @@ pages.product = () => {
     <div class="pd-tabs">
       <div class="pd-tabnav" role="tablist"><button class="on" data-t="ov">Overview</button><button data-t="sp">Specifications</button>${p.gallery ? '<button data-t="sh">Spec sheet</button>' : ''}<button data-t="dl">${p.quoteOnly ? 'Quotes &amp; delivery' : 'Shipping &amp; returns'}</button></div>
       <div class="pd-pane on" data-p="ov"><p>${esc(p.summary)}</p><ul class="pd-feat">${p.features.map(f => `<li>${I.check}<span>${esc(f)}</span></li>`).join('')}</ul></div>
-      <div class="pd-pane" data-p="sp"><table class="spec-tbl"><tbody><tr><th>SKU</th><td>${p.sku}</td></tr><tr><th>Brand / standard</th><td>${esc(p.brand)}</td></tr>${p.specs.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table><p class="spec-note">${p.quoteOnly ? 'Specifications shown are typical. Final configuration, materials and certifications are confirmed in your written quote.' : 'Specifications are typical for this model family. The exact model number and kit contents are confirmed on your order confirmation.'}</p></div>
+      <div class="pd-pane" data-p="sp"><table class="spec-tbl"><tbody><tr><th>SKU</th><td>${p.sku}</td></tr><tr><th>Brand / standard</th><td>${esc(p.brand)}</td></tr>${p.specs.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table><p class="spec-note">${p.gem ? 'Weight and details are confirmed in writing with your price.' : p.quoteOnly ? 'Specifications shown are typical. Final configuration, materials and certifications are confirmed in your written quote.' : 'Specifications are typical for this model family. The exact model number and kit contents are confirmed on your order confirmation.'}</p></div>
       ${p.gallery ? `<div class="pd-pane" data-p="sh"><img src="${p.gallery[0]}" alt="${esc(p.name)} specification sheet" style="width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom-in" id="sheetImg" loading="lazy"><p class="spec-note">Manufacturer catalog sheet. Pricing on the sheet is indicative; your MAJ quote is final.</p></div>` : ''}
       <div class="pd-pane" data-p="dl">${p.quoteOnly
         ? `<p><b>How quoting works.</b> Add the item to your quote list with any part numbers or notes, then send the list. Our team confirms availability, configuration, lead time and freight, and replies with a written quote within 2 business days.</p><p><b>Delivery.</b> We ship worldwide and prepare compliant export documentation. Large equipment ships FOB Houston, TX or delivered to site by arrangement.</p><p><b>Payment.</b> Bank transfer or purchase order for approved business customers. See <a class="tlink" href="policies.html#payment">payment options</a>.</p>`
@@ -694,6 +711,7 @@ pages.quote = () => {
 /* ---------- contact ---------- */
 pages.contact = () => {
   const f = $('#cForm'); if (!f) return;
+  const tp = params.get('topic'); if (tp) { const o = [...$('#c-topic').options].find(o => o.value.toLowerCase().includes(tp.toLowerCase())); if (o) $('#c-topic').value = o.value; }
   f.addEventListener('submit', async e => {
     e.preventDefault(); if (!validate(f)) return; const d = Object.fromEntries(new FormData(f));
     const via = await submit('contact', `${d.topic} — ${d.company || d.name}`, d, `${d.message}\n\n${d.name}${d.company ? ', ' + d.company : ''}\n${d.email}${d.phone ? '\n' + d.phone : ''}`);
