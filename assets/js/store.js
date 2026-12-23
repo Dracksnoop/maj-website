@@ -64,20 +64,7 @@ const ART = {
   'diaphragm': `<path class="t" d="M28 104v8a72 24 0 0 0 144 0v-8"/><ellipse class="f" cx="100" cy="104" rx="72" ry="24"/><path class="t" d="M52 104c0-26 21-40 48-40s48 14 48 40c0 9-21 14-48 14s-48-5-48-14Z"/><ellipse class="s" cx="100" cy="96" rx="30" ry="9" opacity=".55"/>${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<circle class="f" cx="${(100 + Math.cos(a) * 62).toFixed(1)}" cy="${(104 + Math.sin(a) * 20).toFixed(1)}" r="2.6"/>`; }).join('')}<path class="d" d="M28 150h144M28 144v12M172 144v12"/><text x="100" y="168" text-anchor="middle">EFFECTIVE AREA</text>`,
   'positioner': `<rect class="f" x="46" y="44" width="108" height="104" rx="8"/><path class="s" d="M46 66h108"/><rect class="t" x="62" y="80" width="50" height="30" rx="3"/><path class="s" d="M68 90h20M68 98h32" opacity=".6"/><circle class="f" cx="134" cy="92" r="11"/><path class="s" d="M134 92l5-5"/><circle class="f" cx="76" cy="130" r="8"/><circle class="f" cx="100" cy="130" r="8"/><rect class="t" x="154" y="84" width="14" height="18" rx="2"/><rect class="t" x="88" y="148" width="24" height="16" rx="2"/><text x="100" y="186" text-anchor="middle">HART® · 4–20 mA</text>`
 };
-/* gemstone placeholders, shown until real photos are added */
-const rough = (cx, cy, r, seed, light, dark) => {
-  let v = seed; const rnd = () => (v = (v * 9301 + 49297) % 233280) / 233280;
-  const n = 6 + Math.floor(rnd() * 3);
-  const pts = Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2 + rnd() * .5, rr = r * (.72 + rnd() * .4); return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * .82]; });
-  const k = Math.floor(rnd() * n), c = [cx - r * .18, cy - r * .22];
-  const f = pts => pts.map(p => p.map(q => q.toFixed(1)).join(',')).join(' ');
-  return `<polygon points="${f(pts)}" fill="${dark}" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><polygon points="${f([c, pts[k], pts[(k + 1) % n], pts[(k + 2) % n]])}" fill="${light}" opacity=".8"/><circle cx="${(c[0] - r * .1).toFixed(1)}" cy="${(c[1] - r * .1).toFixed(1)}" r="${(r * .12).toFixed(1)}" fill="#fff" opacity=".55"/>`;
-};
-ART.aquamarine = `<g stroke="rgba(255,255,255,.55)" stroke-width="1" stroke-linejoin="round"><path d="M68 150 60 80l32-20 12 76Z" fill="#7CC3C4" opacity=".92"/><path d="m104 136-12-76 37-8 11 76Z" fill="#B9E6E3" opacity=".9"/><path d="m140 128-11-76 18 10 7 62Z" fill="#5FA9AD" opacity=".92"/><path d="m60 80 16-28 34-12 37 22-18-10-37 8Z" fill="#D8F3F0" opacity=".95"/><path d="m68 150 36-14 36-8 14-4-16 26-42 10Z" fill="#3F8C92" opacity=".9"/></g><path d="M84 72 96 132M112 66l9 58" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/><ellipse cx="104" cy="168" rx="52" ry="6" fill="#000" opacity=".45"/><text x="100" y="190" text-anchor="middle">PHOTO COMING SOON</text>`;
-ART.ruby = [[62, 120, 17, 3], [92, 112, 21, 7], [126, 118, 19, 11], [150, 130, 14, 17], [76, 142, 16, 23], [108, 140, 18, 29], [138, 148, 15, 31], [52, 146, 12, 37], [96, 88, 15, 41], [124, 92, 13, 43], [160, 108, 11, 47], [70, 96, 12, 53]]
-  .map(([x, y, r, sd], i) => rough(x, y, r, sd, i % 2 ? '#F28BB0' : '#E8578C', ['#B3265E', '#C2306B', '#9E1F50'][i % 3])).join('') + `<ellipse cx="104" cy="168" rx="66" ry="6" fill="#000" opacity=".45"/><text x="100" y="190" text-anchor="middle">PHOTO COMING SOON</text>`;
-const ARTCLS = { aquamarine: 'art-gem', ruby: 'art-gem' };
-const art = (k, cls = '') => `<svg class="art ${ARTCLS[k] || ''} ${cls}" viewBox="0 0 200 200" role="img" aria-label="${ARTCLS[k] ? 'Illustration, photo coming soon' : 'Technical drawing'}">${ART[k] || ART['seat-ring']}</svg>`;
+const art = (k, cls = '') => `<svg class="art ${cls}" viewBox="0 0 200 200" role="img" aria-label="Technical drawing">${ART[k] || ART['seat-ring']}</svg>`;
 const thumb = p => p.img ? `<img src="${p.img}" alt="${esc(p.name)}" loading="lazy">` : art(p.art);
 
 /* ---------------- storage ---------------- */
@@ -509,7 +496,7 @@ pages.product = () => {
     </div>
     <div class="pd-tabs">
       <div class="pd-tabnav" role="tablist"><button class="on" data-t="ov">Overview</button><button data-t="sp">Specifications</button>${p.gallery ? '<button data-t="sh">Spec sheet</button>' : ''}<button data-t="dl">${p.quoteOnly ? 'Quotes &amp; delivery' : 'Shipping &amp; returns'}</button></div>
-      <div class="pd-pane on" data-p="ov"><p>${esc(p.summary)}</p><ul class="pd-feat">${p.features.map(f => `<li>${I.check}<span>${esc(f)}</span></li>`).join('')}</ul></div>
+      <div class="pd-pane on" data-p="ov"><p>${esc(p.summary)}</p>${p.more ? `<p>${esc(p.more)}</p>` : ''}<ul class="pd-feat">${p.features.map(f => `<li>${I.check}<span>${esc(f)}</span></li>`).join('')}</ul></div>
       <div class="pd-pane" data-p="sp"><table class="spec-tbl"><tbody><tr><th>SKU</th><td>${p.sku}</td></tr><tr><th>Brand / standard</th><td>${esc(p.brand)}</td></tr>${p.specs.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table><p class="spec-note">${p.gem ? 'Weight and details are confirmed in writing with your price.' : p.quoteOnly ? 'Specifications shown are typical. Final configuration, materials and certifications are confirmed in your written quote.' : 'Specifications are typical for this model family. The exact model number and kit contents are confirmed on your order confirmation.'}</p></div>
       ${p.gallery ? `<div class="pd-pane" data-p="sh"><img src="${p.gallery[0]}" alt="${esc(p.name)} specification sheet" style="width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom-in" id="sheetImg" loading="lazy"><p class="spec-note">Manufacturer catalog sheet. Pricing on the sheet is indicative; your MAJ quote is final.</p></div>` : ''}
       <div class="pd-pane" data-p="dl">${p.quoteOnly

@@ -816,8 +816,6 @@ h1,h2,h3,h4{font-weight:800;font-stretch:82%;letter-spacing:-.012em;line-height:
 .art-dark text,.art-dark .lbl{fill:#F26B1D}
 
 /* gemstones */
-.art.art-gem{background:radial-gradient(120% 95% at 50% 38%,#262a33 0%,#0e1014 58%,#050608 100%)}
-.art.art-gem text{font:500 7.5px var(--mono);letter-spacing:.14em;fill:rgba(255,255,255,.45)}
 .cat-banner.gem{background:#0A0B0E;border:1px solid rgba(201,165,74,.35)}
 .gemband{display:grid;grid-template-columns:1.05fr 1fr;background:#08090C;color:#fff;border-radius:var(--r2);overflow:hidden;border:1px solid rgba(201,165,74,.25)}
 .gb-img{position:relative;min-height:520px}

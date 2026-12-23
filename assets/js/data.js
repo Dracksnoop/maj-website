@@ -215,8 +215,7 @@ window.MAJ_PRODUCTS = [
   },
 
   /* ---------------- GEMSTONES (ask for price) ----------------
-     Products without a photo yet use a drawn placeholder (art). When photos arrive,
-     save them in assets/img/p/ and add  img: 'assets/img/p/<file>.jpg'  to the product. */
+     Photos live in assets/img/p/. To add a stone, copy one of these entries. */
   {
     id: 'hexagon-diamonds-fireproof-domes', sku: 'MAJ-GM-401', brand: 'Hexagon Diamonds', cat: 'gems', sub: 'hexagon', quoteOnly: true, gem: true, tag: 'Fireproof',
     name: 'Lonsdaleite-Inspired Fireproof Domes', img: 'assets/img/p/hexagon-diamonds.jpg', photos: ['assets/img/p/hexagon-diamonds-wide.jpg'],
@@ -226,20 +225,21 @@ window.MAJ_PRODUCTS = [
     specs: [['Product line', 'Hexagon Diamonds'], ['Form', 'Dome'], ['Finish', 'Polished white, smooth'], ['Inspiration', 'Lonsdaleite (hexagonal diamond)'], ['Application', 'Firefighter protection'], ['Price', 'Ask for price']]
   },
   {
-    id: 'natural-rough-aquamarine-6-5ct', sku: 'MAJ-GM-402', brand: 'Natural gemstone', cat: 'gems', sub: 'aquamarine', quoteOnly: true, gem: true, tag: 'Natural', art: 'aquamarine',
-    name: 'Natural Rough Aquamarine, 6.5 ct',
-    lead: 'Ask for price · photos coming soon',
+    id: 'natural-rough-aquamarine-6-5ct', sku: 'MAJ-GM-402', brand: 'Natural gemstone', cat: 'gems', sub: 'aquamarine', quoteOnly: true, gem: true, tag: 'Natural',
+    name: 'Natural Rough Aquamarine, 6.5 ct', img: 'assets/img/p/aquamarine-6-5ct.jpg',
+    lead: 'Ask for price · reply within 2 business days',
     summary: 'A single natural rough aquamarine with a soft pale blue-green colour and bright, glassy shine. Uncut and natural in shape, with beautiful internal clarity and light reflecting through the stone. Presented on black velvet. Perfect for collectors, jewellery making or custom cutting.',
     features: ['Single natural rough aquamarine, 6.5 carats', 'Soft pale blue-green colour with bright, glassy shine', 'Beautiful internal clarity, light reflects through the stone', 'Uncut, natural shape', 'For collectors, jewellery making or custom cutting'],
     specs: [['Stone', 'Aquamarine (natural, rough)'], ['Colour', 'Pale blue-green'], ['Shape', 'Natural rough'], ['Weight', '6.5 carats'], ['Quantity', '1 stone'], ['Price', 'Ask for price']]
   },
   {
-    id: 'natural-rough-pink-ruby-parcel', sku: 'MAJ-GM-403', brand: 'Natural gemstone', cat: 'gems', sub: 'ruby', quoteOnly: true, gem: true, tag: 'Natural', art: 'ruby',
-    name: 'Natural Rough Pink Ruby Parcel, approx. 38 pcs',
-    lead: 'Ask for price · photos coming soon',
-    summary: 'A parcel of raw, uncut natural pink rubies in raspberry-pink to rose-pink tones, with natural rough surfaces and organic shapes. Ideal for collectors, lapidary work, cabochon cutting, custom jewellery and display.',
-    features: ['Approximately 38 natural rough ruby crystals', 'Raspberry pink to rose pink colour', 'Raw, uncut, with natural rough surfaces and organic shapes', 'For lapidary work, cabochon cutting and custom jewellery', 'Suited to collectors and display'],
-    specs: [['Stone', 'Ruby (natural, rough)'], ['Colour', 'Raspberry pink to rose pink'], ['Form', 'Raw, uncut crystals'], ['Quantity', 'Approx. 38 pieces'], ['Price', 'Ask for price']]
+    id: 'natural-rough-pink-ruby-parcel', sku: 'MAJ-GM-403', brand: 'Natural gemstone', cat: 'gems', sub: 'ruby', quoteOnly: true, gem: true, tag: 'Natural',
+    name: 'Natural Rough Pink Ruby Parcel, approx. 38 pcs', img: 'assets/img/p/pink-ruby-parcel.jpg',
+    lead: 'Ask for price · reply within 2 business days',
+    summary: 'A striking parcel of natural rough pink ruby crystals, presented in their raw, uncut form. Each stone displays rich raspberry pink to soft rose pink tones, with natural crystal texture and organic shape that highlight its authentic character.',
+    more: 'Displayed against deep black velvet with elegant gold detailing, this collection offers a bold and luxurious contrast, making it ideal for collectors, lapidary artists and bespoke jewellery creation.',
+    features: ['Approximately 38 natural rough pink ruby crystals', 'Rich raspberry pink to soft rose pink tones', 'Raw, uncut natural crystals with a natural rough surface', 'Organic shapes that show the stones’ authentic character', 'Ideal for collectors, lapidary artists and bespoke jewellery'],
+    specs: [['Stone', 'Natural rough pink ruby'], ['Colour', 'Raspberry pink to rose pink'], ['Form', 'Raw, uncut natural crystals'], ['Quantity', 'Approximately 38 pieces'], ['Finish', 'Natural rough surface'], ['Presentation', 'Luxury black velvet display'], ['Price', 'Ask for price']]
   }
 ];
 
